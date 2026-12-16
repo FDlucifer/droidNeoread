@@ -7,7 +7,8 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026--36)-ff3856?style=for-the-badge&logo=android&logoColor=white&labelColor=110b10)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10%20%2B%20Compose-ff5267?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=110b10)](https://kotlinlang.org/)
 [![AGP](https://img.shields.io/badge/AGP-9.0.1%20%7C%20Gradle%209.4.1-d94661?style=for-the-badge&logo=gradle&logoColor=white&labelColor=110b10)](https://gradle.org/)
-[![KernelSU](https://img.shields.io/badge/KernelSU-UID%3A0%20Tuner-3ad68a?style=for-the-badge&logo=linux&logoColor=white&labelColor=110b10)](#0x04-kernelsu-内核加速与-8-bit-像素硬件监控)
+[![KernelSU](https://img.shields.io/badge/Root%20%2F%20KernelSU-UID%3A0%20Tuner-3ad68a?style=for-the-badge&logo=linux&logoColor=white&labelColor=110b10)](#root--kernelsu-满血特性专区uid0-内核加速与硬件遥测)
+[![Zero-OOM](https://img.shields.io/badge/Zero--OOM-WAL%2064MB%20MMAP-ff758f?style=for-the-badge&logo=sqlite&logoColor=white&labelColor=110b10)](#极致性能优化体系zero-oom--高吞吐架构)
 [![Release](https://img.shields.io/github/v/release/FDlucifer/droidNeoread?style=for-the-badge&color=ff3856&labelColor=110b10)](https://github.com/FDlucifer/droidNeoread/releases)
 
 <br/>
@@ -26,6 +27,8 @@
 ## 目录导航
 
 - [核心特性矩阵](#核心特性矩阵)
+- [极致性能优化体系（Zero-OOM & 高吞吐架构）](#极致性能优化体系zero-oom--高吞吐架构)
+- [Root / KernelSU 满血特性专区（UID:0 内核加速与硬件遥测）](#root--kernelsu-满血特性专区uid0-内核加速与硬件遥测)
 - [真机实拍功能画廊](#真机实拍功能画廊)
   - [0x01 双库书库、文库与动态 README 大纲](#0x01-双库书库文库与动态-readme-大纲)
   - [0x02 暗红夜间流式阅读、双语精翻、译文 PDF 导出与 NeoVim 命令面板](#0x02-暗红夜间流式阅读双语精翻译文-pdf-导出与-neovim-命令面板)
@@ -42,15 +45,80 @@
 
 ## 核心特性矩阵
 
+> **为什么做 DroidNeoRead？** 面向系统安全、内核研究、计算机与硬核技术读者，把 **超大技术 PDF/EPUB/MOBI 无卡顿流式阅读**、**纯原生多模型 AI 精翻与译文 PDF 导出**、**NeoVim 极客交互** 以及 **Root / KernelSU 底层性能调优与 8-bit 硬件遥测** 融合在同一个纯本地优先 App 中。
+
 | 模块 | 代号 | 核心能力 |
 | :--- | :--- | :--- |
-| **双库与动态大纲** | `0x01 // VAULT` | **书库 (`BOOKS`) + 文库 (`PAPERS`) + 动态分类大纲 (`README.md`)**，支持 `grep` 实时检索（标题 / 作者 / 分类 / arXiv / DOI）、按格式筛选（`EPUB / PDF / MOBI / MD / TXT`）、回收站恢复、外部文件管理器直开与 SAF 零拷贝直连导入。 |
-| **零 OOM 全格式引擎** | `READER // ENGINE` | **PDF**（原生 `PdfRenderer` 硬件级随机页渲染 + 智能暗红反相滤镜 + 自动切白边 + `PdfBox-Android` 磁盘流式文本/目录提取）、**EPUB2/3**（`ZipFile` 按章随机流式直出图片）、**MOBI/PRC/AZW**（自研 `RandomAccessFile` PalmDB / LZ77 / HUFF-CDIC 分片解压）、**TXT/MD**（字节偏移分块随机读取 + `.code-frame` 代码高亮）。 |
-| **双语精翻与 PDF 导出** | `TRANSLATE // PDF` | 原文 / 双语对照 / 精排译文一键切换，支持整书整篇后台 AI 批量精翻、**SQLite v2 索引 + 64MB MMAP + 24 页 LRU** 永久本地缓存，并支持**一键导出精排中文/双语 PDF**（`DroidNeoRead 0xFD Translated Edition`）。 |
-| **极客交互与视觉美学** | `0xFD // CHROME` | 5 套护眼/赛博主题（赛博暗红 / OLED 极夜 / 琥珀终端 / 羊皮纸 / 日间高对比）、Gargantua 黑洞氛围背景、复古 CRT 扫描线/微噪点层（阅读器自动降级 `READER_SAFE`）、NeoVim `:` 命令面板与音量键翻页。 |
-| **网络抓书终端** | `0x02 // NETFETCH` | **arXiv** 学术论文实时检索直下（内置安全/内核/AI 极客快捷词条）、**Project Gutenberg (Gutendex)** 公版书库、**OPDS 1.2** 自定义书源（兼容 Standard Ebooks / Calibre-Web）与直链 / arXiv ID 流式下载队列。 |
-| **纯原生三通道 AI** | `0x03 // AI_CORE` | **零 WebView**，100% 原生 SSE 流式对话与学术翻译。支持 **ChatGPT**（官方 Codex OAuth PKCE 本地回环 `127.0.0.1:1455` / 导入 `~/.codex/auth.json` / OpenAI API Key）、**Google Gemini API**、**DeepSeek API**，支持实时模型目录发现、多会话管理与 `[P.N]` / `[§N]` 原文引用跳回。 |
-| **KernelSU 遥测与加速** | `0x04 // HW_MON` | 顶部常驻 8-bit `PixelHudTicker`。支持 **KernelSU / Root (`uid=0`)** 安全进程级内核加速（`renice -10` / `oom_score_adj=-500` / `top-app cpuset` / 实时高优 IO）、SoC+UFS 预读 Turbo、ART AOT 全量 ARM64 编译与内存碎片整理；集成 8 核 CPU 频点像素均衡器、CRT 波形示波器、GPU / ZRAM / 热区阵列 / 电池瞬时功率 / 全硬件传感器实时流（非 Root 自动优雅降级）。 |
+| **双库与动态大纲** | `0x01 // VAULT` | **书库 (`BOOKS`) + 文库 (`PAPERS`) + 动态分类大纲 (`README.md`)**，支持 `grep` 实时检索（标题 / 作者 / 分类 / arXiv / DOI）、按格式筛选（`EPUB / PDF / MOBI / MD / TXT`）、回收站恢复、外部文件管理器直开（`ACTION_VIEW`）与 **SAF 零拷贝直连导入**。 |
+| **零 OOM 全格式引擎** | `READER // ENGINE` | **PDF**（原生 `PdfRenderer` 硬件级随机页渲染 + 智能暗红反相滤镜 + 1–2ms 自动切白边 + 双栏论文几何重排 + `PdfBox-Android` 磁盘流式文本/目录提取）、**EPUB2/3**（`ZipFile` 按章随机流式直出图片不解压落盘）、**MOBI/PRC/AZW**（自研 `RandomAccessFile` PalmDB / LZ77 / HUFF-CDIC 分片解压）、**TXT/MD**（字节偏移分块随机读取 + `.code-frame` 代码高亮）。 |
+| **双语精翻与 PDF 导出** | `TRANSLATE // PDF` | 原文 / 双语对照 / 精排译文一键切换，自动跳过代码块保护原始代码，支持整书整篇后台 AI 批量精翻、**SQLite v2 索引 + 64MB MMAP + 24 页 LRU** 永久本地缓存，并支持**一键导出精排中文/双语 PDF**（`DroidNeoRead 0xFD Translated Edition`）。 |
+| **极客交互与赛博美学** | `0xFD // CHROME` | 5 套护眼/赛博主题（赛博暗红 / OLED 极夜 / 琥珀终端 / 羊皮纸 / 日间高对比）、Gargantua 黑洞氛围背景、复古 CRT 扫描线/微噪点层（阅读器自动降级 `READER_SAFE` 保护阅读清晰度）、NeoVim `:` 命令面板与音量键翻页。 |
+| **网络抓书终端** | `0x02 // NETFETCH` | **arXiv** 学术论文实时检索直下（预置内核/Fuzzing/混淆等安全极客词条）、**Project Gutenberg (Gutendex)** 公版书库、**OPDS 1.2** 自定义书源（兼容 Standard Ebooks / Calibre-Web）与直链 / arXiv ID 流式下载队列。 |
+| **纯原生三通道 AI** | `0x03 // AI_CORE` | **零 WebView 封装**，100% 原生 SSE 流式对话与学术翻译。支持 **ChatGPT**（官方 Codex OAuth PKCE 本地回环 `127.0.0.1:1455` / 导入 `~/.codex/auth.json` / OpenAI API Key）、**Google Gemini API**、**DeepSeek API**，支持实时官方模型目录拉取、思考链与正文严格隔离、多会话管理与 `[P.N]` / `[§N]` 原文引用一键跳回。 |
+| **KernelSU 加速与遥测** | `0x04 // HW_MON` | **原生支持 Root / KernelSU (`uid=0`)**：支持自动 PID 级内核调度/IO/防杀优化、SoC+UFS 预读 Turbo、ART AOT 100% ARM64 原生编译、物理内存碎片整理，并内置顶部 `PixelHudTicker` + 8-bit CRT 像素硬件监控面板（非 Root 设备自动优雅降级）。 |
+
+---
+
+## 极致性能优化体系（Zero-OOM & 高吞吐架构）
+
+DroidNeoRead 针对 **数百 MB 级扫描/排版技术 PDF、海量译文段落持久化、高刷移动端流畅度** 做了全链路工程级优化：
+
+### 1. 超大文档零 OOM 流式架构
+- **PDF 双层零堆加载 (`PdfBookEngine`)**：
+  - **渲染层**：基于 Android 原生 `PdfRenderer` + `ParcelFileDescriptor`（底层 C++ PDFium `mmap` 映射），**不把整份 PDF 读入 Java 堆**；配合严格 `Mutex` 串行保护与 **有界 4 页 LRU `Bitmap` 缓存**，真机阅读数百页技术大部头时 App 堆内存稳定在 **~40 MB JVM / ~70 MB Native**。
+  - **文本与大纲提取层**：`PdfBox-Android` 强制启用 `MemoryUsageSetting.setupTempFileOnly()` 磁盘临时文件流模式，把解析 scratch buffer 放到磁盘而非 Java Heap，避免百 MB 教材 OOM 闪退。
+  - **1–2 ms 快速自动切白边 & 双栏学术重排**：渲染后通过步进亮度采样（`autoCropWhiteMargins`）毫秒级裁掉论文/教材多余白边，手机屏正文可视面积提升约 **25–35%**；提取层通过几何坐标列排序（`assembleGeometricPageText`）自动还原 IEEE/ACM 双栏论文阅读顺序并修复跨行连字符断词。
+- **零解压 / 分片随机读取引擎**：
+  - **EPUB2/3**：直接基于 `ZipFile` 按章随机寻址读取，章节内插图经 `WebView` `shouldInterceptRequest` 内存流式拦截直出，**零整包解压落盘**。
+  - **MOBI / PRC / AZW**：自研 `RandomAccessFile` PalmDB 分片窗口解压引擎，支持无压缩、PalmDOC LZ77、HUFF/CDIC 与 EXTH 元数据，按需解码当前窗口。
+  - **TXT / Markdown**：按字节偏移分块随机读取，超大纯文本秒开。
+  - **SAF 零拷贝直连模式 (`DIRECT_SAF_URI`)**：导入大体积 PDF/EPUB 时可选零拷贝持久化 URI 权限，避免重复占用机身存储。
+
+### 2. SQLite v2 高吞吐持久化 + 二级译文缓存
+- **内核级 SQLite WAL 调优 (`NeoReadDatabase`)**：
+  - 启用 `WAL`（Write-Ahead Logging）并发读写；启动时自动配置 `PRAGMA synchronous = NORMAL`、`PRAGMA cache_size = -8000`（8 MB RAM 页缓存）、`PRAGMA temp_store = MEMORY`、**`PRAGMA mmap_size = 67108864`（64 MB `mmap` 零拷贝读取）**、`PRAGMA busy_timeout = 5000`，支撑 **10 万+ 译段**高速检索不阻塞主线程。
+- **RAM + SQLite 二级命中**：
+  - `TranslationService` 内置 **24 页/章有界内存 `LruCache`**（上限约 200 KB），已翻阅的双语/译文页面切换做到**亚毫秒级直出**；冷启动直接命中 SQLite 永久译文缓存，离线可读且零重复 Token 消耗。
+  - `SYS_CFG` 内置实时缓存遥测与**一键深度瘦身 + `VACUUM` + `ANALYZE`**，支持按单份文档精准清理缓存而不影响原书与笔记。
+
+### 3. AI 翻译合批提速与协议净化
+- **智能语义合批（5–8× 提速）**：单次付费 AI 翻译自动按语义块打包最多 **8 个段落（约 2600 字符）** 并行保持上下文连贯，相比逐段请求提速 **5–8 倍**并显著降低术语漂移。
+- **代码块零污染保护**：自动识别 `CODE` 语义块原样保留不送翻，确保内核源码、汇编与命令行片段 100% 精准。
+- **推理链与正文严格隔离**：深度适配 OpenAI Codex Responses、Gemini `thought: true` 思考块与 DeepSeek `reasoning_content`，彻底过滤流式思考内容与 JSON `content: null` 字符串污染，保证译文与导出 PDF 纯净无杂音。
+
+---
+
+## Root / KernelSU 满血特性专区（UID:0 内核加速与硬件遥测）
+
+> **Root 友好 · 非 Root 零门槛**：在已获取 **KernelSU / Magisk (`su`, `uid=0`)** 权限的设备（如已实测的 Google Pixel 6a / Android 16 / Tensor）上，DroidNeoRead 可解锁全部内核级加速与底层硬件节点遥测；**在未 Root 设备上自动优雅降级为用户态采集与标准阅读模式，且自动规避受限 `sysfs` 路径避免刷屏 SELinux Denial 日志。**
+
+### 1. Tier 1 — 安全进程级内核加速（Root 授权后自动生效，零系统级副作用）
+
+仅作用于 DroidNeoRead 自身进程 PID，退出即自动释放，不影响系统稳定性与待机功耗：
+
+| 优化项 | 底层内核动作 | 实际收益 |
+| :--- | :--- | :--- |
+| **进程与渲染线程降延迟** | `renice -n -10 -p <PID>` + 遍历 `/proc/<PID>/task/*` 全部线程 `renice -n -6` | 降低 Compose UI 与 PDF 渲染线程调度抢占延迟，快速翻页跟手不掉帧 |
+| **实时高优先级闪存 I/O** | `ionice -c 1 -n 0 -p <PID>`（不支持实时队列时回退 `-c 2 -n 0`） | 大体量 PDF/EPUB 随机寻址与 SQLite WAL 落盘获得最高闪存 I/O 调度权重 |
+| **LMKD 防杀后台护盾** | `echo -500 > /proc/<PID>/oom_score_adj` | 后台整书 AI 批量精翻、导出长篇译文 PDF 或挂起阅读时免遭系统 LMKD 强杀 |
+| **大核调度组绑定** | 写入 `/dev/cpuset/top-app/tasks` 与 `cgroup.procs` | 将渲染与解码线程绑定至 `top-app` 大/中核簇，避免被调度器丢到小核卡顿 |
+
+### 2. Tier 2 — 按需内核调优工具箱（`HW_MON // 0x00`，自动备份原值、一键无损还原）
+
+| 开关 / 动作 | 底层内核动作 | 适用场景与安全保障 |
+| :--- | :--- | :--- |
+| **SoC + I/O TURBO** | `read_ahead_kb → 512KB`（`/sys/block/sda` & `dm-*`）· BIG 大核集群 `scaling_min_freq → 1.2 GHz` · Mali GPU `hint_min_freq → 471 MHz` | 连续快翻百 MB 扫描版 PDF 或集中导出译文 PDF 时拉满吞吐；**开启前自动读取并保存内核原始值，关闭一键还原节能状态** |
+| **ART AOT 全量原生编译** | `cmd package compile -m speed -f <package>` | 将 App DEX 100% 编译为本地 ARM64 机器码，彻底消除冷启动与高速滑动时的 JIT 编译抖动 |
+| **内核内存碎片整理** | `echo 1 > /proc/sys/vm/compact_memory` | 主动合并碎片化物理页框，减少高分辨率大尺寸 PDF 页面 `Bitmap` 连续分配卡顿 |
+
+### 3. 单壳批处理 8-bit 硬件/全传感器遥测引擎（`HW_MON // 0xSYS`）
+
+- **单次批处理 `su` 采样（低开销设计）**：`HardwareTelemetryMonitor` 每 1.5 秒通过单次 `su` 批处理脚本一次性抓取所有底层节点，避免频繁 fork 子进程拖慢系统。
+- **全维度实时遥测数据**：
+  - **内核姿态**：`ROOT UID:0` 权限状态、SELinux Enforcing/Permissive 模式、内核版本、系统 Uptime 与 `loadavg`、当前 PID 实时 `nice` / `oom_adj` / `cpuset` / `readahead` / AOT 状态回读。
+  - **CPU / GPU / 内存**：8 核 `LIT / MID / BIG` 实时频点像素均衡器 + 28 点历史 CRT 波形示波器、Mali/Adreno GPU 实时频率/调速器/DMA-BUF 显存、物理 RAM + Cache + ZRAM Swap + App 自身 JVM/Native 堆实时监控。
+  - **热区 / 功耗 / 全传感器**：全 SoC 热区温度阵列（`MID` / `LITTLE` / `BIG` / `G3D` / `TPU` / `ISP` / 机身皮肤等）、电池精确电压/电流/瞬时功率（W）/循环次数、`/data` 存储与 Wi-Fi 吞吐、以及加速度/陀螺仪/磁力计/环境光/气压计/距离/重力等全硬件传感器实时数据流（支持一键展开全设备传感器注册表）。
+  - **全局常驻顶栏 HUD**：应用主界面顶部常驻 `PixelHudTicker`（`# UID:0 · CPU% · RAM · 温度 · 电量 · 光照`），点击直达 `HW_MON` 工作台。
 
 ---
 
