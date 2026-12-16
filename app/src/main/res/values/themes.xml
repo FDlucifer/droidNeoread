@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NeoRead" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A080B</item>
+        <item name="android:statusBarColor">#0A080B</item>
+        <item name="android:navigationBarColor">#0A080B</item>
+        <item name="android:colorPrimary">#FF5267</item>
+        <item name="android:colorAccent">#FF9AA5</item>
+    </style>
+</resources>

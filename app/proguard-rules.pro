@@ -1,0 +1,3 @@
+-keep class xyz.lucifer11.neoread.** { *; }
+-dontwarn org.bouncycastle.**
+-dontwarn org.apache.commons.logging.**

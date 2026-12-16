@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="vault" path="vault/" />
+    <files-path name="internal_vault" path="vault/" />
+    <cache-path name="exports" path="exports/" />
+    <external-path name="downloads_exports" path="Download/NeoRead_Exports/" />
+</paths>

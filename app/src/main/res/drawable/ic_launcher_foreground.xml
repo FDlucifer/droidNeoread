@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist cyberpunk geometric book + crimson slash + 0xFD terminal bar -->
+    <path
+        android:fillColor="#110E14"
+        android:strokeColor="#FF5267"
+        android:strokeWidth="2.5"
+        android:pathData="M28,30 L52,30 L52,78 L28,78 Z" />
+    <path
+        android:fillColor="#191219"
+        android:strokeColor="#FF9AA5"
+        android:strokeWidth="2.5"
+        android:pathData="M56,30 L80,30 L80,78 L56,78 Z" />
+    <path
+        android:fillColor="#FF5267"
+        android:pathData="M34,40h12v3h-12zM34,48h12v3h-12zM34,56h8v3h-8z" />
+    <path
+        android:fillColor="#EFE3E7"
+        android:pathData="M62,40h12v3h-12zM62,48h12v3h-12zM62,56h10v3h-10zM62,64h7v3h-7z" />
+    <path
+        android:fillColor="#FF5267"
+        android:pathData="M26,24h56v3h-56z" />
+</vector>
